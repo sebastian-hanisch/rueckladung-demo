@@ -1,7 +1,6 @@
 # Rückladung: wie viel Leerfahrt verschwindet? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-rueckladung-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-rueckladung-demo.streamlit.app/)**
 
 Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (`demos.html`, Gruppe „Transport & Tourenplanung“). Lkw liefern aus und fahren leer zurück. Liegen **Abholkunden** (Rückladung, Leergut, Retouren) auf dem Rückweg, befördert dieselbe Fahrt Last in beide Richtungen: erst alle Lieferkunden, danach Abholkunden (**VRP mit Rückladungen**, Backhauls). Die Demo rechnet live auf **einer Instanz** vier Planungsarten, **S** (getrennt), **S1** (ein Abholkunde je Tour), **A** (VRPB, Lieferung vor Abholung) und **M** (gemischt), mit einer eigenen Suche; OR-Tools und der exakte Löser CP-SAT (nur 20 Kunden, nur S und A) laufen auf Knopfdruck. Die Aussagen stützen sich auf eine **vorgerechnete Messreihe** (36 Zellen je Depot, je 25 Instanzen, Zufalls-Seeds ab 100000).
 
