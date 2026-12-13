@@ -38,6 +38,7 @@ def test_app_loads_without_exception_and_shows_the_three_expanders():
     labels = [e.label for e in at.expander]
     assert "🔧 Wie wir das erreichen – vollständiger Methodenvergleich" in labels
     assert "Wie funktioniert diese Demo?" in labels and "📐 Mathematische Formulierung" in labels
+    assert "💬 In einfachen Worten" in labels
     assert any("Rückladung lohnt" in t for t in _texts(at))
     assert [m.label for m in at.metric] == ["Distanz mit Rückladung (A)", "Touren: getrennt → mit Rückladung", "Leerkilometer-Anteil: S → A", "Anteil der A-Ersparnis, den S1 holt"]
 

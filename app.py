@@ -83,9 +83,20 @@ Lkw liefern aus und fahren **leer zurück**. Liegen **Abholkunden** (Rückladung
 (**VRP mit Rückladungen**, Backhauls). Die Demo zeigt live auf **einer Instanz** vier Planungsarten, von der getrennten Planung **S** über **S1** (ein Abholkunde je Tour) und **A** (Rückladung)
 bis zur gemischten Variante **M**, und fragt: **wovon hängt die Höhe der Ersparnis ab, und wie viel steckt nur im strengen Vergleichsmaßstab?** Die Aussagen stützen sich auf eine vorgerechnete Messreihe mit 25 Instanzen je Zelle.
 
-Weiter unten: die **Kernfragen** und die Expander **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **Wie funktioniert diese Demo?** und **📐 Mathematische Formulierung**.
+Zum Einstieg ohne Fachwörter öffnet **💬 In einfachen Worten** (direkt darunter). Weiter unten: die **Kernfragen** und die Expander **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **Wie funktioniert diese Demo?** und **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rueckladung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Lkw liefern Ware aus und fahren danach oft leer zurück. Liegen auf dem Rückweg Kunden, bei denen etwas abzuholen ist, etwa Leergut oder Retouren, befördert dieselbe Fahrt Last in beide Richtungen. Die Demo rechnet diese Rückladung für zufällig erzeugte Kunden durch und vergleicht vier Spielregeln: Abholungen nur in eigenen Fahrten, höchstens ein Abholkunde je Lieferfahrt, erst alle Lieferungen und dann beliebig viele Abholungen, und freie Reihenfolge. Zu sehen ist, wie viel Strecke, wie viele Fahrten und wie viele Leerkilometer die lockereren Regeln sparen und wovon das abhängt, etwa vom Anteil der Abholkunden. Die Zahlen gelten für erzeugte Kunden, nicht für einen echten Betrieb.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/rueckladung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
@@ -363,10 +374,10 @@ alle Regler stehen auf gemessenen Stufen, zu jeder Einstellung gehört also eine
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rueckladung-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind ein Depot $0$, Lieferkunden $L$ mit Lieferung $d_i$, Abholkunden $B$ mit Abholung $q_j$, eine Kapazität $Q$ und Entfernungen $t_{ij}$. Gesucht sind Touren, die jeden Kunden genau einmal bedienen und die Gesamtdistanz minimieren;
-auf jeder Tour kommen erst alle Lieferkunden, dann alle Abholkunden (Planungsart A).
+**Lesehilfe.** Gegeben sind ein Depot $0$, Lieferkunden $L$ mit Lieferung $d_i$, Abholkunden $B$ mit Abholung $q_j$, eine Kapazität $Q$ und Entfernungen $t_{ij}$. Gesucht sind Touren, die jeden Kunden genau einmal bedienen und die Gesamtdistanz minimieren; auf jeder Tour kommen erst alle Lieferkunden, dann alle Abholkunden (Planungsart A).
 
 | Symbol | Bedeutung |
 |---|---|
@@ -376,8 +387,11 @@ auf jeder Tour kommen erst alle Lieferkunden, dann alle Abholkunden (Planungsart
 | $t_{ij}$ | ganzzahlige Entfernung von $i$ nach $j$ (euklidisch, Depot $= 0$) |
 | $x_{ij}$ | 1, wenn ein Fahrzeug direkt von $i$ nach $j$ fährt |
 | $u_i$, $v_i$ | bis einschließlich $i$ ausgelieferte Menge, bis einschließlich $i$ abgeholte Menge |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/rueckladung-erklaert.html#fachleute)
         """
     )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         """
 $$\\min \\sum_{i,j \\in N \\cup \\{0\\}} t_{ij}\\, x_{ij}$$
@@ -403,5 +417,5 @@ st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zum Thema: [Tourenplanung optimieren](https://sebastianhanisch.net/tourenplanung-optimierung.html)."
+    "Mehr zum Thema: [Transporte kombinieren](https://sebastianhanisch.net/transporte-kombinieren.html)."
 )
