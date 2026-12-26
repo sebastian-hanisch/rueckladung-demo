@@ -182,6 +182,11 @@ def test_claim_nachmessung():
         assert mc[(20, 2, layout, 0.6)] > mc[(20, 2, layout, 0.4)], layout
     pmeans = R.main_param_means()["beta"]["means"]
     assert pmeans[0.6] > pmeans[0.4] > pmeans[0.2]
+    at = {key: {r["beta"]: r["dD"][0] for r in v} for key, v in series.items()}
+    assert all(max(v[0.05], v[0.1], v[0.8], v[0.9]) < v[0.4] and v[0.9] < v[0.8] for v in at.values())
+    assert [key for key, v in at.items() if not v[0.05] < v[0.1]] == [("rand", "getrennt")]
+    assert (n(at[("rand", "getrennt")][0.05]), n(at[("rand", "getrennt")][0.1])) == ("17,1", "16,9")
+    has("Zu beiden Rändern hin liegt die Ersparnis in allen 6 Reihen unter dem Wert bei 0,4", "von 0,1 auf 0,05 in 5 von 6", "17,1 % bei 0,05 gegen 16,9 % bei 0,1")
     low = R.nach_min()
     assert (low["depot"], low["layout"], low["beta"], n(low["dD"][0])) == ("mitte", "getrennt", 0.9, "4,9")
     has("Unter den fünf gemessenen Punkten (β = 0,05; 0,1; 0,4; 0,8; 0,9) ist 0,4 in allen 6 Reihen (Depot Rand und Mitte, drei Lagen) der höchste",

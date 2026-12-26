@@ -7,7 +7,7 @@ Kapazität Q, unbegrenzte Flotte, Ziel Gesamtdistanz. Alle Entfernungen ganzzahl
 
 Planungsarten (S ⊂ S1 ⊂ A ⊂ M, im Optimum also Kosten(S) >= Kosten(S1) >= Kosten(A) >= Kosten(M)):
   S   getrennt: Touren rein Lieferung oder rein Abholung
-  S1  eine Lieferstour darf nach den Lieferkunden genau EINEN Abholkunden bedienen; weitere Abholkunden nur in reinen Abholtouren
+  S1  eine Liefertour darf nach den Lieferkunden genau EINEN Abholkunden bedienen; weitere Abholkunden nur in reinen Abholtouren
   A   VRPB: erst alle Lieferkunden, dann alle Abholkunden; Summe Lieferungen <= Q und Summe Abholungen <= Q je Tour
   M   gemischt: beliebige Reihenfolge; die Last auf jeder Teilstrecke darf Q nicht überschreiten (Last = noch auszuliefernde plus bereits abgeholte Menge)
 """

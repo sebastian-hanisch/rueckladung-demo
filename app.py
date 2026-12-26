@@ -170,7 +170,7 @@ st.markdown("---")
 st.markdown("## ❓ Kernfrage 1: Wie viel steckt nur im strengen Maßstab?")
 st.markdown(
     "S verbietet jede Mischung: Abholkunden fahren in S nie auf einer Liefertour mit, sondern nur in reinen Abholtouren (mehrere Abholkunden je Abholtour möglich). Das ist ein **strenger Maßstab**. Die **Treppe der Zulassung** zeigt, wie viel schon die einfachste Zulassung "
-    "**S1** (ein Abholkunde je Lieferstour) holt, was die volle Rückladungsplanung **A** (Lieferkunden zuerst, dann beliebig viele Abholkunden) bringt und was die Reihenfolgepflicht kostet (**M**, gemischt)."
+    "**S1** (ein Abholkunde je Liefertour) holt, was die volle Rückladungsplanung **A** (Lieferkunden zuerst, dann beliebig viele Abholkunden) bringt und was die Reihenfolgepflicht kostet (**M**, gemischt)."
 )
 kind, text = E.verdict_stairs(a)
 getattr(st, kind)(text)
@@ -202,7 +202,7 @@ with c1:
     st.caption("Mittel der Distanzersparnis je Parameterwert über die 36 Zellen des Hauptrasters (Depot am Rand, beste bekannte Lösung aller Verfahren).")
 with c2:
     st.plotly_chart(VIZ.build_beta_curve(R.load()["nach"]), width="stretch", key="beta_chart")
-    st.caption("Nachmessung (nicht vorab festgelegt): Ersparnis über β für n = 20, K_L = 2, eigene Suche, 15 Instanzen je Punkt; Balken: Standardfehler. Unter den fünf gemessenen Punkten (β = 0,05 bis 0,9) ist 0,4 der höchste; die Hauptmessreihe zeigt bei β = 0,6 noch höhere Werte, das Maximum liegt also zwischen 0,4 und 0,8. Nach beiden Seiten fällt die Ersparnis, geht aber nirgends auf null.")
+    st.caption("Nachmessung (nicht vorab festgelegt): Ersparnis über β für n = 20, K_L = 2, eigene Suche, 15 Instanzen je Punkt; Balken: Standardfehler. Unter den fünf gemessenen Punkten (β = 0,05 bis 0,9) ist 0,4 der höchste; die Hauptmessreihe zeigt bei β = 0,6 noch höhere Werte, das Maximum liegt also zwischen 0,4 und 0,8. Zu beiden Rändern hin liegt die Ersparnis in allen 6 Reihen unter dem Wert bei 0,4; von 0,1 auf 0,05 sinkt sie in 5 von 6 Reihen weiter (nicht beim Depot am Rand mit getrennten Zonen), und in keinem gemessenen Punkt geht sie auf null.")
 kind, text = E.verdict_depot()
 getattr(st, kind)(text)
 nm = R.nach_min()
@@ -252,16 +252,16 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
                      column_config={"Distanz": st.column_config.NumberColumn(format="%.1f"), "Ersparnis gegen S (%)": st.column_config.NumberColumn(format="%.1f"),
                                     "Leerkilometer-Anteil (%)": st.column_config.NumberColumn(format="%.1f"), "Lastkilometer-Anteil (%)": st.column_config.NumberColumn(format="%.1f"),
                                     "Rechenzeit (s)": st.column_config.NumberColumn(format="%.2f")})
-        st.caption("Die Rechenzeit gilt für diesen Rechner und diese Sitzung (Summe der Teilläufe der Stufe: S1 und M rechnen mit der Lösung der engeren Stufe als Start, A und M zusätzlich mit zwei Starten, die bessere zählt). "
+        st.caption("Die Rechenzeit gilt für diesen Rechner und diese Sitzung (Summe der Teilläufe der Stufe: S1 und M rechnen mit der Lösung der engeren Stufe als Start, A und M zusätzlich mit zwei Starts, die bessere zählt). "
                    "Distanz in Längeneinheiten des 100 × 100-Gebiets.")
         st.markdown(
-            "- **S, A:** eigene Suche (Ruin-and-Recreate mit Relocate, Swap, 2-opt, 2-opt\\*), Start Clarke-Wright je Art; A startet bei der S-Lösung und bei der S1-Lösung, die bessere zählt.\n"
+            "- **S, A:** eigene Suche (Ruin-and-Recreate mit Relocate, Swap, 2-opt, 2-opt\\*); S mit Start Clarke-Wright je Art; A startet bei der S-Lösung und bei der S1-Lösung, die bessere zählt.\n"
             "- **S1, M:** dieselbe Suche, allgemein gefasst; Start jeweils mit der Lösung der engeren Stufe (M zusätzlich von S aus), also Distanz(S) ≥ Distanz(S1) ≥ Distanz(A) ≥ Distanz(M) auf jeder Instanz.\n"
             "- **OR-Tools und CP-SAT** gibt es für S und A (eigene Tabs); für S1 und M gibt es keinen Vergleichslöser."
         )
     with tab_stairs:
         st.markdown(
-            "Die vier Zulassungsstufen von eng nach weit: **S** getrennt, **S1** ein Abholkunde je Lieferstour, **A** Lieferkunden zuerst und dann beliebig viele Abholkunden, **M** gemischt "
+            "Die vier Zulassungsstufen von eng nach weit: **S** getrennt, **S1** ein Abholkunde je Liefertour, **A** Lieferkunden zuerst und dann beliebig viele Abholkunden, **M** gemischt "
             "(Abholkunden dürfen zwischen Lieferkunden liegen; die Last auf jeder Teilstrecke darf die Kapazität nicht überschreiten). Jede Stufe enthält die engere: im Optimum gilt Distanz(S) ≥ Distanz(S1) ≥ Distanz(A) ≥ Distanz(M)."
         )
         st.plotly_chart(VIZ.build_stairs(a.steps), width="stretch", key="stairs_chart_tab")
@@ -345,11 +345,11 @@ Gesucht sind Touren mit möglichst kleiner Gesamtdistanz. Lieferung und Abholung
 
 **Die vier Planungsarten.**
 - *S, getrennt:* Touren sind rein Lieferung oder rein Abholung. Abholkunden fahren in S nie auf einer Liefertour mit, sondern nur in reinen Abholtouren (mehrere Abholkunden je Abholtour möglich).
-- *S1, eine Rückladung je Tour:* eine Lieferstour darf auf dem Rückweg höchstens einen Abholkunden bedienen; weitere Abholkunden nur in reinen Abholtouren.
+- *S1, eine Rückladung je Tour:* eine Liefertour darf auf dem Rückweg höchstens einen Abholkunden bedienen; weitere Abholkunden nur in reinen Abholtouren.
 - *A, VRPB:* auf jeder Tour zuerst alle Lieferkunden, dann beliebig viele Abholkunden.
 - *M, gemischt:* Abholkunden dürfen zwischen Lieferkunden liegen; die Last auf jeder Teilstrecke (noch auszuliefernde plus bereits abgeholte Menge) darf die Kapazität nicht überschreiten.
 
-**Kennzahlen.** Distanz, Touren, **Leerkilometer** (Strecke mit Last 0: Rückweg nach der letzten Lieferung ohne Abholung, Hinweg einer reinen Abholtour) und Lastkilometer-Anteil (Summe Last mal Strecke durch Kapazität mal Gesamtstrecke).
+**Kennzahlen.** Distanz, Touren, **Leerkilometer** (Strecke mit Last 0: Rückweg nach der letzten Lieferung ohne Abholung, Hinweg einer reinen Abholtour, Strecke von der letzten Lieferung zum ersten Abholkunden) und Lastkilometer-Anteil (Summe Last mal Strecke durch Kapazität mal Gesamtstrecke).
 Die Strecken mit Last 0 und die Strecken mit Last ergeben zusammen die Gesamtdistanz (getestet).
 
 **Was die Live-Zahlen bedeuten.** Sie gelten für diese eine Instanz. Die Aussagen der Kernfragen stammen aus einer vorgerechneten Messreihe (36 Zellen je Depot, je 25 Instanzen, Zufalls-Seeds ab 100000, eigene Suche mit 1 000 Iterationen);
@@ -406,10 +406,10 @@ Dabei ist $d_j = 0$ für $j \\in B$ und $q_j = 0$ für $j \\in L$. Dazu gehören
 in CP-SAT wird das als Mehrfach-Kreis abgebildet. $u_i \\le Q$ heißt: die Summe der Lieferungen einer Tour passt in die Kapazität, ebenso die Summe der Abholungen ($v_i \\le Q$).
 
 **Die anderen Planungsarten.** **S:** zusätzlich $x_{ij} = 0$ für $i \\in L,\\, j \\in B$ und $i \\in B,\\, j \\in L$ (keine Mischung; das Depot verbindet beide Arten). **S1:** wie A, aber auf einer Tour mit Lieferkunden höchstens ein Abholkunde.
-**M:** beliebige Reihenfolge; die Last auf der Teilstrecke nach Halt $i$ ist (noch auszuliefernde Menge) plus (bereits abgeholte Menge) und darf $Q$ nicht überschreiten. S1 und M werden nur mit der eigenen Suche gerechnet; ein exaktes Modell gibt es für S und A (CP-SAT, n = 20).
+**M:** beliebige Reihenfolge; die Last auf jeder Teilstrecke, auch bei der Abfahrt am Depot, ist (noch auszuliefernde Menge) plus (bereits abgeholte Menge) und darf $Q$ nicht überschreiten. S1 und M werden nur mit der eigenen Suche gerechnet; ein exaktes Modell gibt es für S und A (CP-SAT, n = 20).
 Dieser Block ist das vollständige Modell für A und S; S1 und M sind in Worten beschrieben, nicht als eigenes Programm formuliert.
 
-**Kennzahlen.** Leerkilometer $=$ Summe der $t_{ij}$ über alle gefahrenen Bögen, nach denen die Last $0$ ist; Lastkilometer-Anteil $= \\sum (\\text{Last} \\cdot t_{ij}) \\,/\\, (Q \\cdot \\sum t_{ij})$; Ersparnis $\\Delta D = (D_S - D_X) / D_S$.
+**Kennzahlen.** Leerkilometer $=$ Summe der $t_{ij}$ über alle gefahrenen Bögen, auf denen die Last $0$ ist; Lastkilometer-Anteil $= \\sum (\\text{Last} \\cdot t_{ij}) \\,/\\, (Q \\cdot \\sum t_{ij})$; Ersparnis $\\Delta D = (D_S - D_X) / D_S$.
 """
     )
 

@@ -109,7 +109,7 @@ def verdict_level(cell) -> tuple[str, str]:
         f"**{LEVEL_HEAD[lvl]}.** In der gemessenen Zelle ({cell_text(cell)}) spart die Planung mit Rückladung (A) im Mittel **{R.pm(cell['dD_A'])} %** Distanz gegenüber der "
         f"getrennten Planung (S); die Touren sinken von {R.num(t['S'])} auf {R.num(t['A'])}, der Leerkilometer-Anteil von {R.num(lk['S'])} auf {R.num(lk['A'])} %. "
         f"Das Depot liegt {depot_text(cell['depot'])}; mit dem Depot {other_text} liegt dasselbe Zellmittel bei {R.num(other['dD_A'][0])} %. "
-        f"S ist ein strenger Maßstab (Abholkunden fahren in S nie auf einer Liefertour mit, sondern nur in reinen Abholtouren): die einfachste Zulassung S1 (ein Abholkunde je Lieferstour) holt davon {R.num(s1)} von {R.num(cell['dD_A'][0])} % Distanz. "
+        f"S ist ein strenger Maßstab (Abholkunden fahren in S nie auf einer Liefertour mit, sondern nur in reinen Abholtouren): die einfachste Zulassung S1 (ein Abholkunde je Liefertour) holt davon {R.num(s1)} von {R.num(cell['dD_A'][0])} % Distanz. "
         f"(Zustand nach dem Zellmittel: unter {R.num(C.LEVEL_WENIG, 0)} % wenig, bis unter {R.num(C.LEVEL_SEHR, 0)} % deutlich, ab {R.num(C.LEVEL_SEHR, 0)} % sehr; Schwellen gesetzt, nicht hergeleitet.)"
     )
     return LEVEL_KIND[lvl], text
